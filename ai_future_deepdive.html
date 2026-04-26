@@ -1,0 +1,919 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>労働から解放された人間は、何を選ぶのか</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Zen+Old+Mincho:wght@400;700;900&family=Noto+Sans+JP:wght@300;400;500&family=Noto+Serif+JP:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --void: #0d0c0b;
+  --deep: #161410;
+  --surface: #1f1c18;
+  --panel: #272420;
+  --border: #3a342c;
+  --mist: #5a5048;
+  --stone: #8a7d6e;
+  --sand: #b8a98a;
+  --parch: #d4c4a0;
+  --light: #ede0c4;
+  --era-25: #c4813a;
+  --era-40: #5a8a6e;
+  --era-60: #4a6a9a;
+  --gold: #c8a84a;
+}
+
+* { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+
+body {
+  background: var(--void);
+  color: var(--light);
+  font-family: 'Noto Serif JP', serif;
+  font-weight: 300;
+  line-height: 1.95;
+  font-size: 16px;
+  overflow-x: hidden;
+}
+
+/* ═══ HERO ═══ */
+.hero {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 5rem 2rem;
+  position: relative;
+  background:
+    radial-gradient(ellipse 80% 60% at 50% 40%, rgba(200,168,74,0.06) 0%, transparent 70%),
+    radial-gradient(ellipse 40% 40% at 20% 80%, rgba(74,106,154,0.08) 0%, transparent 60%),
+    var(--void);
+}
+
+.hero-grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(58,52,44,0.3) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(58,52,44,0.3) 1px, transparent 1px);
+  background-size: 60px 60px;
+  mask-image: radial-gradient(ellipse 80% 70% at 50% 50%, black 30%, transparent 100%);
+  pointer-events: none;
+}
+
+.era-badges {
+  display: flex;
+  gap: 1rem;
+  margin-bottom: 3rem;
+  opacity: 0;
+  animation: riseIn 0.8s ease 0.3s forwards;
+}
+
+.era-badge {
+  font-family: 'Noto Sans JP', sans-serif;
+  font-size: 0.65rem;
+  font-weight: 500;
+  letter-spacing: 0.3em;
+  padding: 0.3rem 0.9rem;
+  border: 1px solid;
+}
+
+.era-badge.y25 { color: var(--era-25); border-color: var(--era-25); }
+.era-badge.y40 { color: var(--era-40); border-color: var(--era-40); }
+.era-badge.y60 { color: var(--era-60); border-color: var(--era-60); }
+
+.hero h1 {
+  font-family: 'Zen Old Mincho', serif;
+  font-size: clamp(2rem, 5.5vw, 4rem);
+  font-weight: 900;
+  line-height: 1.3;
+  max-width: 760px;
+  opacity: 0;
+  animation: riseIn 1s ease 0.5s forwards;
+}
+
+.hero h1 .accent { color: var(--gold); }
+
+.hero-lead {
+  margin-top: 2rem;
+  font-size: 0.95rem;
+  color: var(--stone);
+  max-width: 500px;
+  line-height: 1.9;
+  opacity: 0;
+  animation: riseIn 1s ease 0.8s forwards;
+}
+
+/* ═══ NAV ═══ */
+.toc-nav {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(13,12,11,0.92);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+  padding: 0.8rem 2rem;
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.toc-nav a {
+  font-family: 'Noto Sans JP', sans-serif;
+  font-size: 0.68rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  color: var(--mist);
+  text-decoration: none;
+  padding: 0.3rem 0.8rem;
+  border: 1px solid transparent;
+  transition: all 0.2s;
+}
+
+.toc-nav a:hover { color: var(--sand); border-color: var(--border); }
+
+/* ═══ CONTAINER ═══ */
+.container {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 0 2rem;
+}
+
+/* ═══ SECTION ═══ */
+.chapter {
+  padding: 7rem 0 0;
+}
+
+.chapter-label {
+  font-family: 'Noto Sans JP', sans-serif;
+  font-size: 0.62rem;
+  font-weight: 500;
+  letter-spacing: 0.5em;
+  color: var(--gold);
+  display: block;
+  margin-bottom: 1rem;
+  text-transform: uppercase;
+}
+
+h2 {
+  font-family: 'Zen Old Mincho', serif;
+  font-size: clamp(1.6rem, 3.5vw, 2.4rem);
+  font-weight: 700;
+  line-height: 1.35;
+  color: var(--light);
+  margin-bottom: 2.5rem;
+  padding-bottom: 1.5rem;
+  border-bottom: 1px solid var(--border);
+}
+
+h3 {
+  font-family: 'Zen Old Mincho', serif;
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--parch);
+  margin: 3rem 0 1.2rem;
+}
+
+p {
+  color: var(--sand);
+  margin-bottom: 1.7rem;
+  font-size: 0.97rem;
+}
+
+strong { color: var(--light); font-weight: 600; }
+em { font-style: normal; color: var(--gold); }
+
+/* ═══ ERA STORY BLOCKS ═══ */
+.era-block {
+  margin: 3rem 0;
+  border: 1px solid var(--border);
+  overflow: hidden;
+}
+
+.era-header {
+  padding: 1.2rem 1.8rem;
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.era-year {
+  font-family: 'Zen Old Mincho', serif;
+  font-size: 2.2rem;
+  font-weight: 900;
+  line-height: 1;
+  min-width: 5rem;
+}
+
+.era-block.e25 .era-year { color: var(--era-25); }
+.era-block.e40 .era-year { color: var(--era-40); }
+.era-block.e60 .era-year { color: var(--era-60); }
+
+.era-block.e25 .era-header { background: rgba(196,129,58,0.06); }
+.era-block.e40 .era-header { background: rgba(90,138,110,0.06); }
+.era-block.e60 .era-header { background: rgba(74,106,154,0.06); }
+
+.era-title-wrap {}
+.era-subtitle {
+  font-family: 'Noto Sans JP', sans-serif;
+  font-size: 0.65rem;
+  letter-spacing: 0.25em;
+  color: var(--mist);
+  margin-bottom: 0.3rem;
+}
+
+.era-title {
+  font-family: 'Zen Old Mincho', serif;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--light);
+}
+
+.era-body {
+  padding: 1.8rem;
+}
+
+.era-body p {
+  font-size: 0.93rem;
+  line-height: 2;
+  margin-bottom: 1.2rem;
+}
+
+.era-body p:last-child { margin: 0; }
+
+/* scene tag */
+.scene-tag {
+  display: inline-block;
+  font-family: 'Noto Sans JP', sans-serif;
+  font-size: 0.6rem;
+  letter-spacing: 0.25em;
+  color: var(--mist);
+  border: 1px solid var(--border);
+  padding: 0.15rem 0.6rem;
+  margin-bottom: 0.8rem;
+}
+
+/* ═══ PULL QUOTE ═══ */
+.pq {
+  margin: 3.5rem 0;
+  padding: 2.2rem 2.5rem;
+  border-left: 2px solid var(--gold);
+  background: var(--panel);
+  position: relative;
+}
+
+.pq::before {
+  content: '❝';
+  position: absolute;
+  top: 1rem; left: 2rem;
+  font-size: 4rem;
+  color: var(--gold);
+  opacity: 0.12;
+  line-height: 1;
+  pointer-events: none;
+}
+
+.pq p {
+  font-family: 'Zen Old Mincho', serif;
+  font-size: 1.08rem;
+  font-weight: 700;
+  line-height: 1.85;
+  color: var(--light);
+  margin: 0;
+}
+
+.pq cite {
+  display: block;
+  margin-top: 1rem;
+  font-family: 'Noto Sans JP', sans-serif;
+  font-size: 0.72rem;
+  font-style: normal;
+  color: var(--mist);
+  letter-spacing: 0.08em;
+}
+
+/* ═══ COMPARISON TABLE ═══ */
+.compare-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1px;
+  background: var(--border);
+  margin: 2.5rem 0;
+  border: 1px solid var(--border);
+}
+
+.cg-cell {
+  background: var(--deep);
+  padding: 1.2rem 1rem;
+}
+
+.cg-cell.header {
+  background: var(--panel);
+  font-family: 'Noto Sans JP', sans-serif;
+  font-size: 0.65rem;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  color: var(--stone);
+  text-align: center;
+}
+
+.cg-cell.header.y25 { color: var(--era-25); }
+.cg-cell.header.y40 { color: var(--era-40); }
+.cg-cell.header.y60 { color: var(--era-60); }
+
+.cg-row-label {
+  background: var(--surface);
+  font-family: 'Noto Sans JP', sans-serif;
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  color: var(--stone);
+  padding: 1rem;
+  display: flex;
+  align-items: center;
+}
+
+.cg-text {
+  font-size: 0.82rem;
+  line-height: 1.75;
+  color: var(--sand);
+  margin: 0;
+}
+
+@media (max-width: 600px) {
+  .compare-grid {
+    grid-template-columns: 1fr;
+  }
+  .cg-row-label { display: none; }
+}
+
+/* ═══ COMMUNITY MAP ═══ */
+.community-rings {
+  margin: 3rem 0;
+  display: grid;
+  gap: 1px;
+  background: var(--border);
+  border: 1px solid var(--border);
+}
+
+.ring-row {
+  display: grid;
+  grid-template-columns: 140px 1fr;
+  gap: 1px;
+  background: var(--border);
+}
+
+.ring-label {
+  background: var(--panel);
+  padding: 1.2rem 1rem;
+  font-family: 'Noto Sans JP', sans-serif;
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  color: var(--stone);
+  display: flex;
+  align-items: center;
+}
+
+.ring-content {
+  background: var(--deep);
+  padding: 1.2rem 1.5rem;
+}
+
+.ring-content p { font-size: 0.85rem; margin: 0; line-height: 1.8; }
+
+/* ═══ ART SECTION ═══ */
+.art-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1px;
+  background: var(--border);
+  margin: 2.5rem 0;
+  border: 1px solid var(--border);
+}
+
+.art-card {
+  background: var(--deep);
+  padding: 1.6rem 1.4rem;
+  position: relative;
+  transition: background 0.25s;
+}
+
+.art-card:hover { background: var(--surface); }
+
+.art-icon {
+  font-size: 1.8rem;
+  margin-bottom: 0.8rem;
+  display: block;
+  filter: grayscale(30%);
+}
+
+.art-card h4 {
+  font-family: 'Zen Old Mincho', serif;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--parch);
+  margin-bottom: 0.6rem;
+}
+
+.art-card p {
+  font-size: 0.82rem;
+  margin: 0;
+  line-height: 1.8;
+  color: var(--stone);
+}
+
+/* ═══ SPIRITUALITY ═══ */
+.spirit-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1px;
+  background: var(--border);
+  border: 1px solid var(--border);
+  margin: 2.5rem 0;
+}
+
+.spirit-card {
+  background: var(--deep);
+  padding: 1.8rem 1.4rem;
+}
+
+.spirit-card .tag {
+  font-family: 'Noto Sans JP', sans-serif;
+  font-size: 0.6rem;
+  letter-spacing: 0.3em;
+  color: var(--mist);
+  display: block;
+  margin-bottom: 0.8rem;
+  text-transform: uppercase;
+}
+
+.spirit-card h4 {
+  font-family: 'Zen Old Mincho', serif;
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--parch);
+  margin-bottom: 0.7rem;
+}
+
+.spirit-card p {
+  font-size: 0.83rem;
+  margin: 0;
+  line-height: 1.85;
+  color: var(--stone);
+}
+
+/* ═══ HUMAN ESSENCE ═══ */
+.essence-list {
+  margin: 2rem 0;
+  display: grid;
+  gap: 1px;
+  background: var(--border);
+  border: 1px solid var(--border);
+}
+
+.essence-item {
+  display: grid;
+  grid-template-columns: 60px 1fr;
+  gap: 1px;
+  background: var(--border);
+}
+
+.essence-num {
+  background: var(--panel);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Zen Old Mincho', serif;
+  font-size: 1.5rem;
+  font-weight: 900;
+  color: var(--border);
+}
+
+.essence-body {
+  background: var(--deep);
+  padding: 1.4rem 1.6rem;
+}
+
+.essence-body h4 {
+  font-family: 'Zen Old Mincho', serif;
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--light);
+  margin-bottom: 0.5rem;
+}
+
+.essence-body p {
+  font-size: 0.85rem;
+  margin: 0;
+  color: var(--stone);
+  line-height: 1.85;
+}
+
+/* ═══ CLOSING ═══ */
+.closing {
+  padding: 7rem 0 8rem;
+  text-align: center;
+}
+
+.closing h2 {
+  border: none;
+  padding: 0;
+  margin-bottom: 2rem;
+}
+
+.closing p {
+  max-width: 540px;
+  margin: 0 auto 1.5rem;
+}
+
+/* ═══ KEYFRAMES ═══ */
+@keyframes riseIn {
+  from { opacity:0; transform: translateY(20px); }
+  to   { opacity:1; transform: translateY(0); }
+}
+
+@media (max-width:600px) {
+  .era-year { font-size: 1.7rem; }
+  .ring-row { grid-template-columns: 1fr; }
+  .ring-label { display: none; }
+}
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<header class="hero">
+  <div class="hero-grid"></div>
+  <div class="era-badges">
+    <span class="era-badge y25">2025</span>
+    <span class="era-badge y40">2040</span>
+    <span class="era-badge y60">2060</span>
+  </div>
+  <h1>労働から解放された人間は、<br><span class="accent">何を選ぶのか</span></h1>
+  <p class="hero-lead">
+    ある家族の三世代にわたる「ある一日」から読み解く、コミュニティ・芸術・精神性の変容。そして人間の本質が輝き始める瞬間。
+  </p>
+</header>
+
+<!-- NAV -->
+<nav class="toc-nav">
+  <a href="#prologue">序章</a>
+  <a href="#2025">2025年の一日</a>
+  <a href="#2040">2040年の一日</a>
+  <a href="#2060">2060年の一日</a>
+  <a href="#community">コミュニティの変容</a>
+  <a href="#art">芸術の復権</a>
+  <a href="#spirit">宗教・精神性</a>
+  <a href="#essence">人間の本質</a>
+</nav>
+
+<article>
+<div class="container">
+
+<!-- ═══ PROLOGUE ═══ -->
+<section class="chapter" id="prologue">
+  <span class="chapter-label">Prologue</span>
+  <h2>「田中家」という一つの物語</h2>
+
+  <p>
+    ここに、東京郊外に暮らす<strong>田中家</strong>を想定してほしい。父・誠（42歳）はシステムエンジニア、母・優子（40歳）は医療事務、娘・葉（15歳）は中学生。どこにでもある「普通の家族」だ。
+  </p>
+  <p>
+    この家族の「ある月曜日の朝」を、2025年・2040年・2060年と時代を追って見ていく。変わるのは技術や制度だけではない。<em>時間の使い方、人との関わり方、生きる意味の置き場所</em>が、静かに、しかし根本的に変わっていく。
+  </p>
+
+  <div class="pq">
+    <p>「生きるための労働」が消えた先に現れるのは、虚無ではなく、人間が何千年もかけて抑圧してきた問いだ——「あなたは本当は何をしたいのか」という問いが。</p>
+  </div>
+</section>
+
+<!-- ═══ 2025 ═══ -->
+<section class="chapter" id="2025">
+  <span class="chapter-label">Era 01</span>
+  <h2>2025年のある月曜日——「まだ走り続けている」</h2>
+
+  <div class="era-block e25">
+    <div class="era-header">
+      <div class="era-year">2025</div>
+      <div class="era-title-wrap">
+        <div class="era-subtitle">TRANSITION BEGINNING</div>
+        <div class="era-title">AIは「道具」、でも仕事は加速する</div>
+      </div>
+    </div>
+    <div class="era-body">
+      <span class="scene-tag">6:30 AM — 田中家の朝</span>
+      <p>
+        誠はスマートフォンのアラームで目を覚ます。シャワーを浴びながら、AIアシスタントに「今日のミーティング要約と、昨夜のコード変更点をレビューしておいて」と声で指示する。<strong>AIは道具として便利になった。しかし仕事量はむしろ増えた</strong>——自動化された分、もっと高度なタスクが次々と割り振られる「生産性のトレッドミル」が加速している。
+      </p>
+      <p>
+        優子は娘の葉に朝食を食べさせながら、電子カルテの入力作業がAIに移行されると聞き、「私の仕事、なくなるのかな」と不安を口にする。誠は「でも新しい仕事が生まれるって言うじゃないか」と答えるが、その声に確信はない。
+      </p>
+      <p>
+        葉は学校へ行く途中、「将来どんな職業に就けばいいか」という動画をイヤホンで聴いている。2025年の家族が抱えるのは、まだ解答のない不安だ。コミュニティとのつながりは、SNSとPTAと職場の飲み会——どこか表面的な疲労感を帯びている。
+      </p>
+    </div>
+  </div>
+
+  <p>
+    2025年は<strong>「移行の始まり」</strong>の時代だ。AIは確かに普及し始めたが、社会制度はまだ産業社会のまま動いている。人々は便利さを享受しながら、同時に慢性的な不安と過労の中にいる。コミュニティは弱体化し、孤独は深まり、「意味」を感じにくい生活が続く。
+  </p>
+</section>
+
+<!-- ═══ 2040 ═══ -->
+<section class="chapter" id="2040">
+  <span class="chapter-label">Era 02</span>
+  <h2>2040年のある月曜日——「仕事が変わった」</h2>
+
+  <div class="era-block e40">
+    <div class="era-header">
+      <div class="era-year">2040</div>
+      <div class="era-title-wrap">
+        <div class="era-subtitle">STRUCTURAL SHIFT</div>
+        <div class="era-title">「稼ぐための労働」と「意味のある活動」が分離し始める</div>
+      </div>
+    </div>
+    <div class="era-body">
+      <span class="scene-tag">7:00 AM — 田中家の朝（葉は30代になった）</span>
+      <p>
+        かつての葉、今は30代の田中葉は夫と二人暮らし。彼女の「仕事」は週3日・1日4時間のAI監督業だ——大量のAIエージェントが処理した医療データを最終確認し、倫理的な判断が必要な場面だけ人間として介在する。収入はそれで十分で、あとの時間は「自分で選んだ活動」に使える。
+      </p>
+      <p>
+        午前中、葉は近所の「ケアハウス」に向かう。これは2030年代に広まった<strong>新しいコミュニティ形態</strong>で、高齢者・子ども・障害を持つ人・若者が混住する複合施設だ。ここでの「ケア活動」は有給でも無給でもない——一種の「社会的通貨」として地域内で循環する互助システムで回っている。葉はそこで、83歳の元陶芸家・川島さんに陶芸を習いながら、川島さんのデジタルデバイス操作を手伝う。
+      </p>
+      <p>
+        午後、夫はコミュニティ菜園で野菜を育てている。食料はAIが管理する農業システムで十分に確保されているが、「自分の手で土を触ること」への渇望が、菜園参加者を毎年増やしている。夕方、家族でご近所5家族との「共同夕食」に参加する。週2回開かれるこの集まりは、2025年代には絶滅しかけていた「地縁」の新しい形だ。
+      </p>
+    </div>
+  </div>
+
+  <p>
+    2040年代は<strong>「二層構造の社会」</strong>が定着する時代だ。AI経済が生産・物流・情報処理の大半を担い、人間は「選択的に働く」ことが可能になる。重要なのは、この変化が<em>「暇の増加」ではなく「活動の再定義」</em>をもたらした点だ。人々は怠けたわけではない——むしろ意欲的に、しかし「お金のためではない理由」で動き始めた。
+  </p>
+</section>
+
+<!-- ═══ 2060 ═══ -->
+<section class="chapter" id="2060">
+  <span class="chapter-label">Era 03</span>
+  <h2>2060年のある月曜日——「仕事という概念が溶けた」</h2>
+
+  <div class="era-block e60">
+    <div class="era-header">
+      <div class="era-year">2060</div>
+      <div class="era-title-wrap">
+        <div class="era-subtitle">POST-LABOR SOCIETY</div>
+        <div class="era-title">「何をするか」より「誰とどう在るか」が問われる時代</div>
+      </div>
+    </div>
+    <div class="era-body">
+      <span class="scene-tag">7:30 AM — 葉の娘・空（そら）、20代の一日</span>
+      <p>
+        空は「職業」を持たない。いや、正確には「職業という概念で自分を定義しない」と表現する方が正しい。ベーシックインカムと地域の互助システムによって基本的な生活は保障されており、彼女の時間の8割は「自分が選んだこと」に使われる。
+      </p>
+      <p>
+        月曜の朝、空はコミュニティの<strong>「問いの時間」</strong>に参加する。これは週1回、近隣20〜30人が集まって哲学的・社会的な問いを話し合う集まりで、2040年代の「哲学カフェ」運動が進化したものだ。今日のテーマは「AIに任せるべきでない判断とは何か」。誰が司会をするわけでもなく、対話は有機的に広がっていく。
+      </p>
+      <p>
+        午後、空は自分のアトリエで陶芸をする——祖母の葉が川島さんから学んだ技が、三代にわたって受け継がれている。AIが生成できる「完璧な形」より、歪んだ手の跡が残る器の方が「本物」として高く評価される時代だ。夕方は、5歳の甥っ子の世話をしながら、地域の子どもたちと川遊びに出かける。<strong>「ケアすること」と「表現すること」と「考えること」が、分かち難く混ざり合った一日</strong>が暮れていく。
+      </p>
+      <p>
+        空の「月曜日」には、通勤がない。締め切りがない。評価される恐怖がない。その代わりに——何かを生み出せなかった日の静かな充実感も、ない。自由と空虚は同じ扉の表と裏だ。それでも空は「仕事に追われていた曾祖父母の時代には戻りたくない」と思っている。
+      </p>
+    </div>
+  </div>
+
+  <p>
+    2060年は、ルソーが夢見た「人間本来の状態」に最も近い社会かもしれない。だがそれは楽園ではない。<strong>「意味を自力で構築しなければならない社会」</strong>は、準備のできていない人間にとって残酷だ。うつ・孤立・依存の形が変わっただけで増えているという側面もある。自由は、それを扱う力を育てた人間だけが享受できる。
+  </p>
+</section>
+
+<!-- ═══ 比較表 ═══ -->
+<section class="chapter">
+  <span class="chapter-label">Comparison</span>
+  <h2>三世代の「日常」を並べると見えてくること</h2>
+
+  <div class="compare-grid">
+    <div class="cg-cell header y25">2025年</div>
+    <div class="cg-cell header y40">2040年</div>
+    <div class="cg-cell header y60">2060年</div>
+
+    <div class="cg-cell"><p class="cg-text">仕事＝収入のためにするもの。時間の大半を占める。AIは便利な道具だが仕事を増やす側面も。</p></div>
+    <div class="cg-cell"><p class="cg-text">仕事＝週3日程度の「AI監督業」。残りは自由選択の活動。意味を見出せるかが個人差を生む。</p></div>
+    <div class="cg-cell"><p class="cg-text">仕事という概念が溶解。活動と表現とケアが分けられない。収入はBI＋地域通貨で循環。</p></div>
+
+    <div class="cg-cell"><p class="cg-text">コミュニティ＝SNS・職場・PTA。表面的で疲労感を伴う。</p></div>
+    <div class="cg-cell"><p class="cg-text">コミュニティ＝ケアハウス・共同農園・共同食事。互助システムが地縁を再構築。</p></div>
+    <div class="cg-cell"><p class="cg-text">コミュニティ＝対話・哲学・ケアを中心とした深い関係性の網。物理的な近所が核。</p></div>
+
+    <div class="cg-cell"><p class="cg-text">不安の種＝仕事がなくなること、AIに負けること、生活費。</p></div>
+    <div class="cg-cell"><p class="cg-text">不安の種＝「意味のある活動」を見つけられるか。格差は経済から「充実度」へ移行。</p></div>
+    <div class="cg-cell"><p class="cg-text">不安の種＝自由の重さ。何者でもないことへの恐怖。依存やうつの形が変化。</p></div>
+  </div>
+</section>
+
+<!-- ═══ COMMUNITY ═══ -->
+<section class="chapter" id="community">
+  <span class="chapter-label">Deep Dive 01</span>
+  <h2>コミュニティはどう変容するのか</h2>
+
+  <p>
+    産業社会が解体するとき、最初に変わるのは「コミュニティの核」だ。工場が地域経済を支えていた時代、コミュニティは「同じ場所で働く人たちの連帯」として自然に生まれた。その核が失われた2020年代以降、コミュニティは意図的に設計しなければ生まれない存在となった。
+  </p>
+
+  <h3>「縁」の三段階変容</h3>
+
+  <div class="community-rings">
+    <div class="ring-row">
+      <div class="ring-label">職縁<br>（2025年まで）</div>
+      <div class="ring-content"><p>職場・業界・プロジェクトが人間関係の中心。「何の仕事をしているか」がアイデンティティの核。テレワークの普及で職縁は弱まりながらも、代替物は見つからない過渡期。</p></div>
+    </div>
+    <div class="ring-row">
+      <div class="ring-label">活動縁<br>（2030〜2045年）</div>
+      <div class="ring-content"><p>「何をしているか」ではなく「何に関わっているか」で人が繋がる。ケアハウス・コミュニティ農園・学び合いサークル・互助組合。経済的利害を超えた「共同活動」が結節点になる。歴史的には中世のギルドや江戸の町内組合に近い構造。</p></div>
+    </div>
+    <div class="ring-row">
+      <div class="ring-label">存在縁<br>（2050年以降）</div>
+      <div class="ring-content"><p>「何をするか」を超えて「共に在る」ことがコミュニティの基盤になる。哲学的対話・祭り・共同儀礼・ケアの共有。人類史で見れば、農耕以前の「バンド社会」に近い親密性が、高度テクノロジーを土台に復活する逆説。</p></div>
+    </div>
+  </div>
+
+  <h3>歴史が示す「コミュニティ再生」のパターン</h3>
+  <p>
+    産業革命後の19世紀末、急速な都市化で伝統コミュニティが崩壊したとき、人々は<strong>「協同組合運動」「セツルメント運動」「労働者クラブ」</strong>という新しい共同体を自発的に生み出した。1929年の大恐慌後のアメリカでは、失業者たちが「物々交換コミュニティ」を各地に作り、経済の外側に人間的なつながりを維持した。
+  </p>
+  <p>
+    AIが仕事を代替する時代も、同じパターンが繰り返されるだろう。しかし今回は<em>「必要に迫られた」</em>再生ではなく、<em>「選択による」</em>再生になる可能性がある。その違いは大きい——自由意志から構築されたコミュニティは、強制されたものより脆く、しかし深い。
+  </p>
+
+  <div class="pq">
+    <p>人間は孤独に耐えられない生き物ではない。むしろ「意味のない集団」に耐えられない生き物だ。コミュニティの質が、これからの時代の「貧富の差」になる。</p>
+  </div>
+</section>
+
+<!-- ═══ ART ═══ -->
+<section class="chapter" id="art">
+  <span class="chapter-label">Deep Dive 02</span>
+  <h2>芸術の復権——「不完全さ」が価値になる逆説</h2>
+
+  <p>
+    AIが音楽を作り、絵を描き、小説を書ける時代に、人間の芸術はどんな意味を持つのか。歴史はこの問いへのヒントを持っている。
+  </p>
+  <p>
+    写真が発明された19世紀、画家たちは「もう写実的な絵は意味がない」という危機に直面した。その結果、絵画は「写真にはできないこと」——印象派・表現主義・抽象画——へと爆発的に変容した。<strong>技術による代替は、芸術を殺さず、むしろ本質へと追い込んだ。</strong>
+  </p>
+
+  <div class="art-cards">
+    <div class="art-card">
+      <span class="art-icon">🏺</span>
+      <h4>手工芸の復権</h4>
+      <p>AIが「完璧な形」を大量生成できるほど、人間の手の跡・歪み・揺らぎが「本物の証明」として価値を持つ。陶芸・木工・染め物・刺繍の参加人口は2030年代以降、加速度的に増加する。産業革命後の「アーツ・アンド・クラフツ運動」の再来。</p>
+    </div>
+    <div class="art-card">
+      <span class="art-icon">🎭</span>
+      <h4>身体パフォーマンスの隆盛</h4>
+      <p>再現できない「一回性」こそが生演奏・演劇・ダンスの価値の核心になる。AIはコンサートの「完璧な録音」を提供できるが、「あの夜、あの場所にいた」という体験は代替不可能。ライブ文化・祭り・儀礼的パフォーマンスが爆発的に復活する。</p>
+    </div>
+    <div class="art-card">
+      <span class="art-icon">📖</span>
+      <h4>「語り」の文化復活</h4>
+      <p>AIが情報を完璧に整理する時代、「人間が語る物語」の価値が再評価される。落語・昔話・家族の歴史・コミュニティの記憶——「誰が語るか」という人格と歴史が物語に不可分に宿る口承文化が現代的に復活する。</p>
+    </div>
+    <div class="art-card">
+      <span class="art-icon">🌿</span>
+      <h4>自然素材・プロセスの芸術</h4>
+      <p>ダムで育てた酵母でパンを焼く、自分で染めた糸で布を織る、落ち葉で染料を作る——「結果」より「プロセスへの参加」が芸術体験の本質になる。鑑賞者と制作者の境界が溶け、「生活が芸術」という状態へ。</p>
+    </div>
+  </div>
+
+  <h3>「AI芸術」と「人間芸術」の棲み分け</h3>
+  <p>
+    重要なのは、AIの芸術を「劣ったもの」と見なすのではなく、<strong>用途が違うもの</strong>として棲み分けが起きるという見方だ。背景音楽・大量コンテンツ・パーソナライズされた娯楽はAIが担い、「人間の経験・苦しみ・喜びの刻印が宿ったもの」は人間の芸術として固有の価値を持つ。
+  </p>
+  <p>
+    20世紀初頭、機械印刷の普及で「書道が死ぬ」と言われた。実際には書道人口は増え続け、今でも習い事として根強い。人間は「機械でできること」を機械に任せ、「自分の手でやること」の意味を深めてきた。
+  </p>
+</section>
+
+<!-- ═══ SPIRITUALITY ═══ -->
+<section class="chapter" id="spirit">
+  <span class="chapter-label">Deep Dive 03</span>
+  <h2>宗教・スピリチュアリティへの回帰——三つの波</h2>
+
+  <p>
+    歴史上、社会が大きく変容するとき、宗教や精神性への関心は必ず高まった。黒死病が流行した14世紀ヨーロッパ、産業革命の混乱期、二度の世界大戦後——人々は「意味の喪失」に直面したとき、形而上的な問いへと向かった。AI革命もその例外ではない。しかし今回の回帰は、過去とは異なる三つの波を持つだろう。
+  </p>
+
+  <div class="spirit-grid">
+    <div class="spirit-card">
+      <span class="tag">Wave 01 — 既存宗教の変容</span>
+      <h4>「教義」から「実践」へ</h4>
+      <p>
+        仏教・キリスト教・イスラム教などの既存宗教は、「正しい信条を持つこと」より「実践すること」——瞑想・断食・礼拝・봉사（ボンサ、奉仕）——が前景に出る形で変容する。意味を失った現代人が「体で感じる儀礼」に向かう。禅・ヴィパッサナー瞑想・キリスト教的黙想（コンテンプレーション）の参加者が2030年代以降に急増するのはその先触れだ。
+      </p>
+    </div>
+    <div class="spirit-card">
+      <span class="tag">Wave 02 — 新しい共同体的精神性</span>
+      <h4>「組織」なき聖なるもの</h4>
+      <p>
+        特定の教団・教義に縛られない「スピリチュアリティ」が台頭する。自然との繋がり・先祖への感謝・共同体の儀礼・季節の祭り——かつて民俗宗教と呼ばれた「生活に宿る聖性」が、意識的に再構築される。コミュニティが独自の「小さな儀礼」を作り出す動きが各地に生まれる。
+      </p>
+    </div>
+    <div class="spirit-card">
+      <span class="tag">Wave 03 — 意味の処方箋として</span>
+      <h4>「存在の問い」への回路</h4>
+      <p>
+        「仕事を失った人間は何のために生きるのか」という問いに、科学は答えを持たない。AIも答えを持たない。宗教と哲学は、数千年かけて「意味の問い」に向き合ってきた人類の知的遺産だ。それが「処方箋」として、精神医療・教育・コーチングに統合されていく流れが加速する。
+      </p>
+    </div>
+  </div>
+
+  <h3>注意点：「精神性の商品化」という罠</h3>
+  <p>
+    歴史上、精神的な渇望が高まるとき、同時に「その渇望を商品として売る」存在も必ず現れた。高額なセミナー・新興宗教・承認欲求を刺激するSNSの「精神コンテンツ」——これらは本物の意味への渇望を、新たな依存に変換するリスクを持つ。
+  </p>
+  <p>
+    真の精神的回帰は、<strong>「一人でなく、共同体の中で、無償で、繰り返し行われる実践」</strong>に宿る。儀礼・対話・奉仕・自然との接触——これらは売り物にならないからこそ、意味を持つ。
+  </p>
+
+  <div class="pq">
+    <p>宗教とは答えではなく、問いを持ち続けるための「器」だ。AIが答えを出せる時代だからこそ、「答えを出せない問い」に向き合う場所の価値が高まる。</p>
+  </div>
+</section>
+
+<!-- ═══ HUMAN ESSENCE ═══ -->
+<section class="chapter" id="essence">
+  <span class="chapter-label">Human Essence</span>
+  <h2>人間の本質——AIに代替されない五つの核心</h2>
+
+  <p>
+    「AIに負けない能力」を探すのは間違った問いだ。正しい問いは「人間がAIの代わりに"やりたがる"ことは何か」だ。代替できないのではなく、<em>代替したくない</em>領域——そこに人間の本質がある。
+  </p>
+
+  <div class="essence-list">
+    <div class="essence-item">
+      <div class="essence-num">01</div>
+      <div class="essence-body">
+        <h4>「不完全さ」への愛着——傷が宿す意味</h4>
+        <p>人間は完璧なものより「人格の刻まれたもの」に深く反応する。祖母の古びた茶碗、父の字で書かれた手紙、傷だらけの木のテーブル。AIは完璧な代替物を作れるが、「この人が作ったこれ」という一回性の意味を持てない。不完全さは欠陥ではなく、時間と人格の証明だ。</p>
+      </div>
+    </div>
+    <div class="essence-item">
+      <div class="essence-num">02</div>
+      <div class="essence-body">
+        <h4>苦しみと喜びの「身体性」——体で知ること</h4>
+        <p>登山の達成感は頂上の写真では得られない。出産の痛みを経た親の愛情は、データで説明できない。人間の意味の多くは「身体を通した経験」に宿っている。AIが情報処理を担うほど、身体を使うことの価値は逆説的に高まっていく。</p>
+      </div>
+    </div>
+    <div class="essence-item">
+      <div class="essence-num">03</div>
+      <div class="essence-body">
+        <h4>「死」の自覚——有限性が生む深み</h4>
+        <p>AIは死なない（少なくとも人間的な意味では）。人間は死ぬことを知っている。この「終わりがある」という事実が、一瞬一瞬に重みを与える。夕日が美しいのは、消えるからだ。ハイデガーが「死への存在」と呼んだこの条件は、AIには持てない意味の源泉だ。</p>
+      </div>
+    </div>
+    <div class="essence-item">
+      <div class="essence-num">04</div>
+      <div class="essence-body">
+        <h4>「共に苦しむ」能力——共感の原点</h4>
+        <p>AIは感情を認識し、適切な反応を返せる。しかし「自分も傷ついたことがあるから、あなたの痛みがわかる」という共感は持てない。苦しみの経験者同士が作る連帯——AA（アルコール依存症者の自助グループ）から、悲しみを分かち合う追悼集会まで——この場所に、人間だけが入れる。</p>
+      </div>
+    </div>
+    <div class="essence-item">
+      <div class="essence-num">05</div>
+      <div class="essence-body">
+        <h4>「意味を問う」衝動——存在の謎への愛</h4>
+        <p>AIは問いに答えるが、「なぜ答えを求めるのか」を問わない。人間は答えのない問いを愛し、その問いとともに生きることに喜びを感じる。哲学・宗教・芸術・科学——これらはすべて「答えのない問いへの飽くなき関わり」だ。この衝動こそ、最も人間的なものかもしれない。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ CLOSING ═══ -->
+<section class="closing">
+  <span class="chapter-label">Conclusion</span>
+  <h2>「解放」は恵みか、試練か——あるいは両方か</h2>
+
+  <p>
+    田中家の三世代を見てきた。誠と優子の不安、葉の「ケア活動」への転換、空の「自由の重さ」——これらは連続した一つの物語だ。
+  </p>
+  <p>
+    生きるための労働から解放された社会は、ルソーが夢見た「人間本来の善性が開花する場所」になりうる。しかし歴史が教えるのは、<strong>自由は「与えられた瞬間に花開く」ものではなく、「どう使うかを問われ続けるもの」</strong>だということだ。
+  </p>
+  <p>
+    コミュニティを作る力、芸術に手を動かす喜び、精神的な問いと共に在る強さ——これらは奪われるものではなく、磨かれるものだ。AIが仕事を代替する時代とは、人間がその磨く時間を手に入れる時代でもある。
+  </p>
+  <p>
+    問いは「AIに勝てるか」ではない。<em>「その時間で、あなたは何を選ぶか」</em>——それだけだ。
+  </p>
+</section>
+
+</div>
+</article>
+
+</body>
+</html>
